@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPro - 10kg 감량 프로그램</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- 네비게이션 바 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitPro</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>대시보드</span>
+                </a>
+                <a href="#workout" class="nav-link" data-page="workout">
+                    <i class="fas fa-running"></i>
+                    <span>운동 계획</span>
+                </a>
+                <a href="#diet" class="nav-link" data-page="diet">
+                    <i class="fas fa-utensils"></i>
+                    <span>식단 관리</span>
+                </a>
+                <a href="#progress" class="nav-link" data-page="progress">
+                    <i class="fas fa-chart-line"></i>
+                    <span>진행 상황</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 모바일 하단 네비게이션 -->
+    <nav class="mobile-nav">
+        <a href="#dashboard" class="mobile-nav-link active" data-page="dashboard">
+            <i class="fas fa-home"></i>
+            <span>대시보드</span>
+        </a>
+        <a href="#workout" class="mobile-nav-link" data-page="workout">
+            <i class="fas fa-running"></i>
+            <span>운동</span>
+        </a>
+        <a href="#diet" class="mobile-nav-link" data-page="diet">
+            <i class="fas fa-utensils"></i>
+            <span>식단</span>
+        </a>
+        <a href="#progress" class="mobile-nav-link" data-page="progress">
+            <i class="fas fa-chart-line"></i>
+            <span>진행</span>
+        </a>
+    </nav>
+
+    <!-- 메인 컨테이너 -->
+    <main class="main-container">
+        <!-- 대시보드 페이지 -->
+        <section id="dashboard-page" class="page active">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-home"></i> 대시보드</h1>
+                    <p class="subtitle">당신의 피트니스 여정을 한눈에</p>
+                </div>
+
+                <!-- 프로필 카드 -->
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h2>목표: 10kg 감량</h2>
+                            <div class="profile-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">현재</span>
+                                    <span class="stat-value" id="current-weight">95.0kg</span>
+                                </div>
+                                <div class="stat-divider">→</div>
+                                <div class="stat-item">
+                                    <span class="stat-label">목표</span>
+                                    <span class="stat-value">85.0kg</span>
+                                </div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="weight-progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text" id="weight-progress-text">0% 달성</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-specs">
+                        <div class="spec-item">
+                            <i class="fas fa-ruler-vertical"></i>
+                            <span>키: 180cm</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-calculator"></i>
+                            <span>BMI: <span id="current-bmi">29.3</span></span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>덤벨: 8kg</span>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-calendar-week"></i>
+                            <span>주 4회 운동</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오늘의 요약 -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-icon workout-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3>오늘의 운동</h3>
+                            <p class="summary-value" id="today-workout">Day 1: 상체 집중</p>
+                            <p class="summary-detail">6개 운동 • 약 60분</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon diet-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3>오늘 칼로리</h3>
+                            <p class="summary-value"><span id="today-calories">0</span> / 1,900 kcal</p>
+                            <p class="summary-detail">남은 칼로리: <span id="remaining-calories">1,900</span> kcal</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon progress-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3>이번 주 운동</h3>
+                            <p class="summary-value"><span id="week-workouts">0</span> / 4회 완료</p>
+                            <p class="summary-detail">목표까지 <span id="workouts-left">4</span>회 남음</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <div class="summary-icon weight-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="summary-content">
+                            <h3>체중 변화</h3>
+                            <p class="summary-value" id="weight-change">-0.0kg</p>
+                            <p class="summary-detail">목표까지 <span id="weight-to-goal">10.0kg</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 빠른 액션 버튼 -->
+                <div class="quick-actions">
+                    <h2><i class="fas fa-bolt"></i> 빠른 시작</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="goToWorkout()">
+                            <i class="fas fa-dumbbell"></i>
+                            오늘의 운동 시작
+                        </button>
+                        <button class="btn btn-secondary" onclick="showWeightModal()">
+                            <i class="fas fa-weight"></i>
+                            체중 기록하기
+                        </button>
+                        <button class="btn btn-secondary" onclick="goToDiet()">
+                            <i class="fas fa-utensils"></i>
+                            식사 기록하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 최근 활동 -->
+                <div class="recent-activity">
+                    <h2><i class="fas fa-history"></i> 최근 활동</h2>
+                    <div id="recent-activity-list" class="activity-list">
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>아직 기록된 활동이 없습니다.</p>
+                            <p class="empty-detail">운동이나 식사를 기록해보세요!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 운동 계획 페이지 -->
+        <section id="workout-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-running"></i> 운동 계획</h1>
+                    <p class="subtitle">주 4회, 전신 덤벨 프로그램</p>
+                </div>
+
+                <!-- 운동 계획 탭 -->
+                <div class="workout-tabs">
+                    <button class="tab-btn active" data-day="day1">
+                        <span class="tab-day">Day 1</span>
+                        <span class="tab-name">상체 집중</span>
+                    </button>
+                    <button class="tab-btn" data-day="day2">
+                        <span class="tab-day">Day 2</span>
+                        <span class="tab-name">하체 강화</span>
+                    </button>
+                    <button class="tab-btn" data-day="day3">
+                        <span class="tab-day">Day 3</span>
+                        <span class="tab-name">전신 서킷</span>
+                    </button>
+                    <button class="tab-btn" data-day="day4">
+                        <span class="tab-day">Day 4</span>
+                        <span class="tab-name">컨디셔닝</span>
+                    </button>
+                </div>
+
+                <!-- Day 1: 상체 집중 -->
+                <div class="workout-content active" id="day1-content">
+                    <div class="workout-header">
+                        <h2>Day 1: 상체 집중 운동</h2>
+                        <div class="workout-meta">
+                            <span><i class="fas fa-clock"></i> 60분</span>
+                            <span><i class="fas fa-dumbbell"></i> 8kg 덤벨</span>
+                            <span><i class="fas fa-fire"></i> 약 350 kcal</span>
+                        </div>
+                    </div>
+
+                    <!-- 워밍업 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-heart"></i> 워밍업 (10분)</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>팔 돌리기</h4>
+                                    <p>앞으로 10회, 뒤로 10회</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>어깨 스트레칭</h4>
+                                    <p>각 방향 10초씩 유지</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>가벼운 덤벨 들어올리기</h4>
+                                    <p>가벼운 무게로 15회 x 2세트</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 메인 운동 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-bolt"></i> 메인 운동 (45분)</h3>
+                        <div class="exercise-list" id="day1-exercises">
+                            <!-- 운동 1 -->
+                            <div class="exercise-item" data-exercise="덤벨 체스트 프레스">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">1</span>
+                                        <div>
+                                            <h4>덤벨 체스트 프레스</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 가슴, 어깨, 삼두근</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('chest-press')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 12회</span>
+                                    <span class="rest-time">휴식: 60초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day1" data-exercise="덤벨 체스트 프레스">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 운동 2 -->
+                            <div class="exercise-item" data-exercise="덤벨 벤트오버 로우">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">2</span>
+                                        <div>
+                                            <h4>덤벨 벤트오버 로우</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 등, 이두근, 후면 어깨</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('bent-over-row')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 12회</span>
+                                    <span class="rest-time">휴식: 60초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day1" data-exercise="덤벨 벤트오버 로우">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 운동 3 -->
+                            <div class="exercise-item" data-exercise="덤벨 숄더 프레스">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">3</span>
+                                        <div>
+                                            <h4>덤벨 숄더 프레스</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 전면 어깨, 측면 어깨, 삼두근</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('shoulder-press')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 10회</span>
+                                    <span class="rest-time">휴식: 60초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day1" data-exercise="덤벨 숄더 프레스">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 운동 4 -->
+                            <div class="exercise-item" data-exercise="덤벨 바이셉 컬">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">4</span>
+                                        <div>
+                                            <h4>덤벨 바이셉 컬</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 이두근, 전완근</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('bicep-curl')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 15회</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day1" data-exercise="덤벨 바이셉 컬">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 운동 5 -->
+                            <div class="exercise-item" data-exercise="덤벨 트라이셉 킥백">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">5</span>
+                                        <div>
+                                            <h4>덤벨 트라이셉 킥백</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 삼두근</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('tricep-kickback')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 15회 (양팔)</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day1" data-exercise="덤벨 트라이셉 킥백">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 운동 6 -->
+                            <div class="exercise-item" data-exercise="덤벨 사이드 레터럴 레이즈">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">6</span>
+                                        <div>
+                                            <h4>덤벨 사이드 레터럴 레이즈</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 측면 어깨</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('lateral-raise')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 12회</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day1" data-exercise="덤벨 사이드 레터럴 레이즈">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 쿨다운 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-spa"></i> 쿨다운 (5분)</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item cooldown">
+                                <div class="exercise-info">
+                                    <h4>상체 스트레칭</h4>
+                                    <p>가슴, 어깨, 팔 각 부위 15초씩</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item cooldown">
+                                <div class="exercise-info">
+                                    <h4>심호흡</h4>
+                                    <p>깊게 호흡하며 5분간 안정</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 운동 완료 버튼 -->
+                    <div class="workout-complete-section">
+                        <button class="btn btn-success btn-large" onclick="completeWorkout('day1')">
+                            <i class="fas fa-check-circle"></i>
+                            Day 1 운동 완료하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Day 2: 하체 강화 (무릎 보호) -->
+                <div class="workout-content" id="day2-content">
+                    <div class="workout-header">
+                        <h2>Day 2: 하체 강화 운동 (무릎 보호)</h2>
+                        <div class="workout-meta">
+                            <span><i class="fas fa-clock"></i> 60분</span>
+                            <span><i class="fas fa-dumbbell"></i> 8kg 덤벨</span>
+                            <span><i class="fas fa-fire"></i> 약 400 kcal</span>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>무릎 보호를 위해 저충격 운동으로 구성되었습니다. 통증이 느껴지면 즉시 중단하세요.</span>
+                        </div>
+                    </div>
+
+                    <!-- 워밍업 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-heart"></i> 워밍업 (10분)</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>제자리 걷기</h4>
+                                    <p>3분간 천천히 걷기</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>고관절 돌리기</h4>
+                                    <p>각 방향 10회씩</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>무릎 스트레칭</h4>
+                                    <p>부드럽게 굽혔다 펴기 10회</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 메인 운동 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-bolt"></i> 메인 운동 (45분)</h3>
+                        <div class="exercise-list" id="day2-exercises">
+                            <div class="exercise-item" data-exercise="덤벨 고블릿 스쿼트">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">1</span>
+                                        <div>
+                                            <h4>덤벨 고블릿 스쿼트 (천천히)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 대퇴사두근, 둔근, 햄스트링</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('goblet-squat')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 10회</span>
+                                    <span class="rest-time">휴식: 90초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day2" data-exercise="덤벨 고블릿 스쿼트">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 루마니안 데드리프트">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">2</span>
+                                        <div>
+                                            <h4>덤벨 루마니안 데드리프트</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 햄스트링, 둔근, 허리</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('romanian-deadlift')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 12회</span>
+                                    <span class="rest-time">휴식: 60초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day2" data-exercise="덤벨 루마니안 데드리프트">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 스텝업 (낮은 발판)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">3</span>
+                                        <div>
+                                            <h4>덤벨 스텝업 (낮은 발판)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 대퇴사두근, 둔근</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('step-up')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 10회 (각 다리)</span>
+                                    <span class="rest-time">휴식: 60초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day2" data-exercise="덤벨 스텝업 (낮은 발판)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 카프 레이즈">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">4</span>
+                                        <div>
+                                            <h4>덤벨 카프 레이즈</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 종아리</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('calf-raise')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 20회</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day2" data-exercise="덤벨 카프 레이즈">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 싱글 레그 데드리프트">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">5</span>
+                                        <div>
+                                            <h4>덤벨 싱글 레그 데드리프트</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 햄스트링, 균형, 코어</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('single-leg-deadlift')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 8회 (각 다리)</span>
+                                    <span class="rest-time">휴식: 60초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day2" data-exercise="덤벨 싱글 레그 데드리프트">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="브릿지 (덤벨 올려놓기)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">6</span>
+                                        <div>
+                                            <h4>브릿지 (덤벨 올려놓기)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 둔근, 햄스트링, 허리</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('dumbbell-bridge')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 15회</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day2" data-exercise="브릿지 (덤벨 올려놓기)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 쿨다운 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-spa"></i> 쿨다운 (5분)</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item cooldown">
+                                <div class="exercise-info">
+                                    <h4>하체 스트레칭</h4>
+                                    <p>허벅지, 종아리, 둔근 각 15초씩</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item cooldown">
+                                <div class="exercise-info">
+                                    <h4>무릎 마사지</h4>
+                                    <p>부드럽게 무릎 주변 마사지</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workout-complete-section">
+                        <button class="btn btn-success btn-large" onclick="completeWorkout('day2')">
+                            <i class="fas fa-check-circle"></i>
+                            Day 2 운동 완료하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Day 3: 전신 서킷 -->
+                <div class="workout-content" id="day3-content">
+                    <div class="workout-header">
+                        <h2>Day 3: 전신 서킷 트레이닝</h2>
+                        <div class="workout-meta">
+                            <span><i class="fas fa-clock"></i> 60분</span>
+                            <span><i class="fas fa-dumbbell"></i> 8kg 덤벨</span>
+                            <span><i class="fas fa-fire"></i> 약 450 kcal</span>
+                        </div>
+                        <div class="alert alert-success">
+                            <i class="fas fa-bolt"></i>
+                            <span>모든 운동을 연속으로 실행하고, 1라운드 완료 후 2분 휴식. 총 3라운드 반복하세요.</span>
+                        </div>
+                    </div>
+
+                    <!-- 워밍업 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-heart"></i> 워밍업 (10분)</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>전신 동적 스트레칭</h4>
+                                    <p>5분간 전신 관절 움직이기</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>가벼운 체중 운동</h4>
+                                    <p>스쿼트, 팔벌려뛰기 각 20회</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 서킷 메인 운동 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-bolt"></i> 서킷 운동 (45분) - 3라운드</h3>
+                        <div class="exercise-list" id="day3-exercises">
+                            <div class="exercise-item" data-exercise="덤벨 스쿼트 투 프레스">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">1</span>
+                                        <div>
+                                            <h4>덤벨 스쿼트 투 프레스</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 전신 복합 운동</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('squat-to-press')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>12회 (라운드당)</span>
+                                    <span class="rest-time">바로 다음 운동</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day3" data-exercise="덤벨 스쿼트 투 프레스">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 런지 (제자리)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">2</span>
+                                        <div>
+                                            <h4>덤벨 런지 (제자리, 천천히)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 하체, 균형</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('stationary-lunge')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>10회 (각 다리, 라운드당)</span>
+                                    <span class="rest-time">바로 다음 운동</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day3" data-exercise="덤벨 런지 (제자리)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 푸시업 로우">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">3</span>
+                                        <div>
+                                            <h4>덤벨 푸시업 로우</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 가슴, 등, 코어</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('pushup-row')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>10회 (라운드당)</span>
+                                    <span class="rest-time">바로 다음 운동</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day3" data-exercise="덤벨 푸시업 로우">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 우드찹">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">4</span>
+                                        <div>
+                                            <h4>덤벨 우드찹</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 코어, 복사근, 전신 회전</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('wood-chop')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>12회 (각 방향, 라운드당)</span>
+                                    <span class="rest-time">바로 다음 운동</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day3" data-exercise="덤벨 우드찹">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 플랭크 로우">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">5</span>
+                                        <div>
+                                            <h4>덤벨 플랭크 로우</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 등, 코어, 안정성</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('plank-row')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>10회 (각 팔, 라운드당)</span>
+                                    <span class="rest-time">바로 다음 운동</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day3" data-exercise="덤벨 플랭크 로우">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="마운틴 클라이머 (천천히)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">6</span>
+                                        <div>
+                                            <h4>마운틴 클라이머 (천천히)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 코어, 심폐지구력</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('mountain-climber')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>20회 (라운드당)</span>
+                                    <span class="rest-time">라운드 완료 후 2분</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day3" data-exercise="마운틴 클라이머 (천천히)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 쿨다운 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-spa"></i> 쿨다운 (5분)</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item cooldown">
+                                <div class="exercise-info">
+                                    <h4>전신 스트레칭</h4>
+                                    <p>모든 주요 근육군 스트레칭</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item cooldown">
+                                <div class="exercise-info">
+                                    <h4>호흡 안정화</h4>
+                                    <p>깊은 호흡으로 심박수 낮추기</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workout-complete-section">
+                        <button class="btn btn-success btn-large" onclick="completeWorkout('day3')">
+                            <i class="fas fa-check-circle"></i>
+                            Day 3 운동 완료하기
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Day 4: 컨디셔닝 & 코어 -->
+                <div class="workout-content" id="day4-content">
+                    <div class="workout-header">
+                        <h2>Day 4: 컨디셔닝 & 코어</h2>
+                        <div class="workout-meta">
+                            <span><i class="fas fa-clock"></i> 60분</span>
+                            <span><i class="fas fa-dumbbell"></i> 8kg 덤벨</span>
+                            <span><i class="fas fa-fire"></i> 약 380 kcal</span>
+                        </div>
+                        <div class="alert alert-warning">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>저충격 유산소와 코어 집중. 무릎에 무리 가지 않도록 주의하세요.</span>
+                        </div>
+                    </div>
+
+                    <!-- 워밍업 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-heart"></i> 워밍업 (10분)</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>제자리 걷기</h4>
+                                    <p>5분간 천천히 페이스 올리기</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item warmup">
+                                <div class="exercise-info">
+                                    <h4>팔벌려뛰기 (천천히)</h4>
+                                    <p>30회 × 2세트</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 메인 운동 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-bolt"></i> 메인 운동 (45분)</h3>
+                        <div class="exercise-list" id="day4-exercises">
+                            <div class="exercise-item" data-exercise="섀도우 복싱 (덤벨)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">1</span>
+                                        <div>
+                                            <h4>섀도우 복싱 (가벼운 덤벨)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 심폐지구력, 상체, 코어</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('shadow-boxing')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3분 × 3라운드</span>
+                                    <span class="rest-time">휴식: 60초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day4" data-exercise="섀도우 복싱 (덤벨)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="덤벨 러시안 트위스트">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">2</span>
+                                        <div>
+                                            <h4>덤벨 러시안 트위스트</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 복사근, 코어</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('russian-twist')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 20회 (각 방향)</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day4" data-exercise="덤벨 러시안 트위스트">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="플랭크 (덤벨 터치)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">3</span>
+                                        <div>
+                                            <h4>플랭크 (덤벨 터치)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 코어, 안정성</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('plank-dumbbell-touch')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 30초</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day4" data-exercise="플랭크 (덤벨 터치)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="버드독 (덤벨)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">4</span>
+                                        <div>
+                                            <h4>버드독 (덤벨 들고)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 허리, 코어, 균형</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('bird-dog')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 12회 (각 쪽)</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day4" data-exercise="버드독 (덤벨)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="사이드 플랭크 (덤벨 들어올리기)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">5</span>
+                                        <div>
+                                            <h4>사이드 플랭크 (덤벨 들어올리기)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 복사근, 코어, 어깨</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('side-plank-raise')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 10회 (각 쪽)</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day4" data-exercise="사이드 플랭크 (덤벨 들어올리기)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="exercise-item" data-exercise="데드버그 (덤벨)">
+                                <div class="exercise-header">
+                                    <div class="exercise-info">
+                                        <span class="exercise-number">6</span>
+                                        <div>
+                                            <h4>데드버그 (덤벨 들고)</h4>
+                                            <p class="target-muscle"><i class="fas fa-bullseye"></i> 하복부, 코어 안정성</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-icon info-btn" onclick="showExerciseDetail('dead-bug')">
+                                        <i class="fas fa-info-circle"></i>
+                                    </button>
+                                </div>
+                                <div class="exercise-sets">
+                                    <span>3세트 × 12회 (각 쪽)</span>
+                                    <span class="rest-time">휴식: 45초</span>
+                                </div>
+                                <div class="exercise-actions">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" class="exercise-check" data-day="day4" data-exercise="데드버그 (덤벨)">
+                                        <span>완료</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 쿨다운 -->
+                    <div class="workout-section">
+                        <h3><i class="fas fa-spa"></i> 쿨다운 (5분)</h3>
+                        <div class="exercise-list">
+                            <div class="exercise-item cooldown">
+                                <div class="exercise-info">
+                                    <h4>코어 스트레칭</h4>
+                                    <p>복부, 허리, 측면 스트레칭</p>
+                                </div>
+                            </div>
+                            <div class="exercise-item cooldown">
+                                <div class="exercise-info">
+                                    <h4>차일드 포즈</h4>
+                                    <p>요가 차일드 포즈로 안정</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workout-complete-section">
+                        <button class="btn btn-success btn-large" onclick="completeWorkout('day4')">
+                            <i class="fas fa-check-circle"></i>
+                            Day 4 운동 완료하기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 식단 관리 페이지 -->
+        <section id="diet-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-utensils"></i> 식단 관리</h1>
+                    <p class="subtitle">10kg 감량을 위한 칼로리 관리</p>
+                </div>
+
+                <!-- 일일 칼로리 목표 카드 -->
+                <div class="calorie-goal-card">
+                    <div class="calorie-circle">
+                        <svg width="200" height="200" viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="85" fill="none" stroke="#e0e0e0" stroke-width="15"/>
+                            <circle id="calorie-circle-progress" cx="100" cy="100" r="85" fill="none" stroke="#4CAF50" stroke-width="15" 
+                                    stroke-dasharray="534" stroke-dashoffset="534" stroke-linecap="round" 
+                                    transform="rotate(-90 100 100)"/>
+                        </svg>
+                        <div class="calorie-circle-text">
+                            <div class="calorie-value" id="total-calories-today">0</div>
+                            <div class="calorie-goal">/ 1,900 kcal</div>
+                        </div>
+                    </div>
+                    <div class="calorie-details">
+                        <h3>일일 목표 칼로리</h3>
+                        <p class="calorie-subtitle">10kg 감량을 위한 권장 섭취량</p>
+                        <div class="macro-grid">
+                            <div class="macro-item">
+                                <div class="macro-icon protein-icon">
+                                    <i class="fas fa-drumstick-bite"></i>
+                                </div>
+                                <div class="macro-info">
+                                    <span class="macro-label">단백질</span>
+                                    <span class="macro-value"><span id="total-protein">0</span>g / 143g</span>
+                                    <div class="macro-bar">
+                                        <div class="macro-fill protein-fill" id="protein-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-icon carbs-icon">
+                                    <i class="fas fa-bread-slice"></i>
+                                </div>
+                                <div class="macro-info">
+                                    <span class="macro-label">탄수화물</span>
+                                    <span class="macro-value"><span id="total-carbs">0</span>g / 190g</span>
+                                    <div class="macro-bar">
+                                        <div class="macro-fill carbs-fill" id="carbs-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="macro-item">
+                                <div class="macro-icon fat-icon">
+                                    <i class="fas fa-cheese"></i>
+                                </div>
+                                <div class="macro-info">
+                                    <span class="macro-label">지방</span>
+                                    <span class="macro-value"><span id="total-fat">0</span>g / 63g</span>
+                                    <div class="macro-bar">
+                                        <div class="macro-fill fat-fill" id="fat-bar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="macro-note">
+                            <i class="fas fa-info-circle"></i>
+                            권장 비율 - 단백질 30% • 탄수화물 40% • 지방 30%
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 식사 추가 버튼 -->
+                <div class="add-meal-section">
+                    <h2><i class="fas fa-plus-circle"></i> 식사 기록 추가</h2>
+                    <div class="meal-type-buttons">
+                        <button class="meal-type-btn" onclick="showMealForm('breakfast')">
+                            <i class="fas fa-coffee"></i>
+                            <span>아침</span>
+                        </button>
+                        <button class="meal-type-btn" onclick="showMealForm('lunch')">
+                            <i class="fas fa-hamburger"></i>
+                            <span>점심</span>
+                        </button>
+                        <button class="meal-type-btn" onclick="showMealForm('dinner')">
+                            <i class="fas fa-pizza-slice"></i>
+                            <span>저녁</span>
+                        </button>
+                        <button class="meal-type-btn" onclick="showMealForm('snack')">
+                            <i class="fas fa-cookie"></i>
+                            <span>간식</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 오늘의 식사 기록 -->
+                <div class="meals-log-section">
+                    <h2><i class="fas fa-list"></i> 오늘의 식사 기록</h2>
+                    <div id="meals-log-list" class="meals-list">
+                        <div class="empty-state">
+                            <i class="fas fa-utensils"></i>
+                            <p>오늘 기록된 식사가 없습니다.</p>
+                            <p class="empty-detail">식사를 기록하여 칼로리를 관리하세요!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 식단 가이드 -->
+                <div class="diet-guide-section">
+                    <h2><i class="fas fa-book"></i> 식단 가이드</h2>
+                    <div class="guide-cards">
+                        <div class="guide-card">
+                            <div class="guide-icon">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <h3>추천 식품</h3>
+                            <ul>
+                                <li>닭가슴살, 생선 (단백질)</li>
+                                <li>현미, 고구마 (복합 탄수화물)</li>
+                                <li>채소, 과일 (비타민, 섬유질)</li>
+                                <li>견과류, 아보카도 (건강한 지방)</li>
+                            </ul>
+                        </div>
+                        <div class="guide-card">
+                            <div class="guide-icon">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <h3>피해야 할 식품</h3>
+                            <ul>
+                                <li>가공식품, 인스턴트</li>
+                                <li>설탕 많은 음료, 디저트</li>
+                                <li>튀김, 고지방 음식</li>
+                                <li>과도한 소금 섭취</li>
+                            </ul>
+                        </div>
+                        <div class="guide-card">
+                            <div class="guide-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3>식단 팁</h3>
+                            <ul>
+                                <li>하루 5-6회 소량씩 나눠 먹기</li>
+                                <li>물 하루 2L 이상 마시기</li>
+                                <li>식사 천천히 씹어 먹기 (20분 이상)</li>
+                                <li>야식 피하기 (저녁 7시 이후)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 진행 상황 페이지 -->
+        <section id="progress-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h1><i class="fas fa-chart-line"></i> 진행 상황</h1>
+                    <p class="subtitle">당신의 성과를 확인하세요</p>
+                </div>
+
+                <!-- 통계 요약 -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon weight-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>시작 체중</h3>
+                            <p class="stat-number">95.0 kg</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon current-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>현재 체중</h3>
+                            <p class="stat-number" id="stats-current-weight">95.0 kg</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon goal-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>목표 체중</h3>
+                            <p class="stat-number">85.0 kg</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon loss-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>총 감량</h3>
+                            <p class="stat-number" id="stats-weight-loss">0.0 kg</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 체중 변화 차트 -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2><i class="fas fa-chart-line"></i> 체중 변화 추이</h2>
+                        <button class="btn btn-secondary btn-small" onclick="showWeightModal()">
+                            <i class="fas fa-plus"></i> 체중 기록
+                        </button>
+                    </div>
+                    <div class="chart-container" style="height: 400px;">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 운동 완료 차트 -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2><i class="fas fa-dumbbell"></i> 운동 완료 현황</h2>
+                    </div>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="workoutChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 칼로리 추이 차트 -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h2><i class="fas fa-fire"></i> 일일 칼로리 추이</h2>
+                    </div>
+                    <div class="chart-container" style="height: 350px;">
+                        <canvas id="calorieChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 성취 배지 -->
+                <div class="achievements-section">
+                    <h2><i class="fas fa-trophy"></i> 성취 배지</h2>
+                    <div class="badges-grid" id="badges-grid">
+                        <div class="badge-item locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <h4>첫 운동</h4>
+                            <p>첫 운동 완료</p>
+                        </div>
+                        <div class="badge-item locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <h4>일주일 연속</h4>
+                            <p>7일 연속 운동</p>
+                        </div>
+                        <div class="badge-item locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-weight"></i>
+                            </div>
+                            <h4>첫 감량</h4>
+                            <p>1kg 감량</p>
+                        </div>
+                        <div class="badge-item locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4>5kg 달성</h4>
+                            <p>5kg 감량</p>
+                        </div>
+                        <div class="badge-item locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h4>목표 달성</h4>
+                            <p>10kg 감량 완료</p>
+                        </div>
+                        <div class="badge-item locked">
+                            <div class="badge-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h4>식단 마스터</h4>
+                            <p>30일 식단 기록</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 체중 기록 모달 -->
+    <div id="weight-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-weight"></i> 체중 기록</h2>
+                <button class="modal-close" onclick="closeWeightModal()">&times;</button>
+            </div>
+            <form id="weight-form" class="modal-form">
+                <div class="form-group">
+                    <label for="weight-input">현재 체중 (kg)</label>
+                    <input type="number" id="weight-input" step="0.1" min="40" max="200" required placeholder="예: 94.5">
+                </div>
+                <div class="form-group">
+                    <label for="weight-date">측정 날짜</label>
+                    <input type="date" id="weight-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="weight-notes">메모 (선택)</label>
+                    <textarea id="weight-notes" rows="3" placeholder="오늘의 컨디션이나 특이사항을 기록하세요"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeWeightModal()">취소</button>
+                    <button type="submit" class="btn btn-primary">저장</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 식사 기록 모달 -->
+    <div id="meal-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-utensils"></i> <span id="meal-type-title">식사</span> 기록</h2>
+                <button class="modal-close" onclick="closeMealModal()">&times;</button>
+            </div>
+            <form id="meal-form" class="modal-form">
+                <input type="hidden" id="meal-type-input">
+                <div class="form-group">
+                    <label for="food-description">음식 설명</label>
+                    <input type="text" id="food-description" required placeholder="예: 현미밥, 닭가슴살 샐러드">
+                </div>
+                <div class="form-group">
+                    <label for="calories-input">칼로리 (kcal)</label>
+                    <input type="number" id="calories-input" step="1" min="0" required placeholder="예: 450">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="protein-input">단백질 (g)</label>
+                        <input type="number" id="protein-input" step="0.1" min="0" placeholder="예: 30">
+                    </div>
+                    <div class="form-group">
+                        <label for="carbs-input">탄수화물 (g)</label>
+                        <input type="number" id="carbs-input" step="0.1" min="0" placeholder="예: 50">
+                    </div>
+                    <div class="form-group">
+                        <label for="fat-input">지방 (g)</label>
+                        <input type="number" id="fat-input" step="0.1" min="0" placeholder="예: 15">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeMealModal()">취소</button>
+                    <button type="submit" class="btn btn-primary">저장</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 운동 상세 정보 모달 -->
+    <div id="exercise-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="exercise-modal-title">운동 상세 정보</h2>
+                <button class="modal-close" onclick="closeExerciseModal()">&times;</button>
+            </div>
+            <div id="exercise-modal-body" class="exercise-detail-content">
+                <!-- 운동 상세 정보가 여기에 동적으로 삽입됩니다 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/workout.js"></script>
+    <script src="js/diet.js"></script>
+    <script src="js/progress.js"></script>
+</body>
+</html>
